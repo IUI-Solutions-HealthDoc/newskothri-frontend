@@ -55,8 +55,6 @@ body {
   .article-headline,
   .card-title,
   .card-summary,
-  .hero-cin-headline,
-  .hero-cin-side-title,
   .section-title,
   .ticker-item-text
 ) {
@@ -86,7 +84,6 @@ body {
     display: flex !important;
   }
 
-  .hero-cinematic-wrap,
   .inst-page,
   .cat-page {
     padding-top: var(--kn-page-top);
@@ -165,39 +162,11 @@ body {
     flex-shrink: 0;
   }
 
-  /* Multi-column home / article layouts → single column */
-  .hero-cinematic-wrap {
-    overflow-x: clip;
-    max-width: 100%;
-  }
-
-  .hero-cinematic-inner {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
-  .hero-breaking-formal-head {
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
-    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
-  }
-
-  .hero-cin-headline,
-  [data-lang="hi"] .hero-cin-headline {
-    text-shadow: none !important;
-  }
-
+  /* Multi-column layouts → single column */
   .article-page-layout,
   .cat-page-grid,
   .shows-page-grid {
     grid-template-columns: 1fr !important;
-  }
-
-  .hero-cinematic-main {
-    border-right: none !important;
   }
 
   .article-sidebar {
@@ -266,8 +235,7 @@ body {
 @media (pointer: coarse) {
   .nav-cat-pill,
   .bottom-nav-tab,
-  .inst-pill,
-  .hero-cin-side-item {
+  .inst-pill {
     min-height: 44px;
     touch-action: manipulation;
   }
@@ -314,35 +282,6 @@ a.card-link-reset,
   font-size: 15px;
   font-weight: 600;
   color: var(--text-muted);
-}
-
-@media (max-width: 900px) {
-  .hero-cin-side-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding: 0 0 12px;
-  }
-
-  .hero-cin-side-item {
-    width: 100%;
-    max-width: 100%;
-    border-bottom: 1px solid var(--card-border);
-    border-right: none !important;
-    padding: 10px 12px;
-    min-height: 44px;
-    touch-action: manipulation;
-  }
-
-  .hero-cin-side-item:last-child {
-    border-bottom: none;
-  }
-
-  .hero-cin-side-thumb-wrap {
-    width: 72px;
-    height: 54px;
-    flex-shrink: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

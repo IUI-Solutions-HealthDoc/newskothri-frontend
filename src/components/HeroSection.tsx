@@ -11,6 +11,7 @@ import { fetchPublishedArticles } from "../services/newsApi";
 import { adaptArticles } from "../services/articleAdapter";
 import { displayDek, displayHeadline } from "../services/articleDisplay";
 import styles from "../app/[lang]/newsroom.module.css";
+import "../styles/home-hero.css";
 import { formatDisplayTag } from "../lib/formatDisplayTag";
 import { publicArticleRouteSegment } from "../features/article/utils/formatArticle";
 import ArticleImage from "./ArticleImage";
