@@ -4,6 +4,7 @@ import {
   Children,
   createContext,
   isValidElement,
+  useCallback,
   useContext,
   useMemo,
   useEffect,
@@ -95,14 +96,17 @@ export function Routes({ children }: { children: ReactNode }) {
 
 export function useNavigate() {
   const router = useRouter();
-  return (to: string | number, options?: { replace?: boolean }) => {
-    if (typeof to === "number") {
-      if (to < 0) router.back();
-      return;
-    }
-    if (options?.replace) router.replace(to);
-    else router.push(to);
-  };
+  return useCallback(
+    (to: string | number, options?: { replace?: boolean }) => {
+      if (typeof to === "number") {
+        if (to < 0) router.back();
+        return;
+      }
+      if (options?.replace) router.replace(to);
+      else router.push(to);
+    },
+    [router]
+  );
 }
 
 export function useParams<T extends Record<string, string>>() {

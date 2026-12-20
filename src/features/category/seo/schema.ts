@@ -2,6 +2,7 @@ import { categories } from "../../../data/publicCategories";
 import type { ContentArticle } from "../../../services/contentTypes";
 import { toAbsoluteUrl } from "../../../lib/seo/metadataHelpers";
 import { categoryHeadline } from "../server/categoryFeed";
+import { publicArticleRouteSegment } from "../../article/utils/formatArticle";
 
 /**
  * CollectionPage JSON-LD for category routes (server-only).
@@ -27,7 +28,7 @@ export function buildCategoryCollectionJsonLd(
     hasPart: list.slice(0, 20).map((item) => ({
       "@type": "NewsArticle",
       headline: categoryHeadline(item, locale),
-      url: toAbsoluteUrl(`/article/${item.id}`),
+      url: toAbsoluteUrl(`/article/${publicArticleRouteSegment(item)}`),
     })),
   };
 }

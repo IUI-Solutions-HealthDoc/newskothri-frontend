@@ -59,7 +59,7 @@ function ArticleCard({
 
   return (
     <article className="card card-default">
-      <Link href={`/article/${routeSegment}`} className="card-link-reset card-default-link">
+      <Link href={`/article/${routeSegment}`} prefetch={false} className="card-link-reset card-default-link">
         <div className="card-img-wrap">
           {item.isBreaking && (
             <span className="card-breaking-tag">

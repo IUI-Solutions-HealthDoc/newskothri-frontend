@@ -9,7 +9,8 @@ import {
   Home, Tv2, Clock, ChevronRight, User,
 } from "lucide-react";
 import { SITE_SOCIAL_LINKS, SiteSocialIconButton } from "./social/siteSocialLinks";
-import type { NewsItem } from "../data/mockData";
+import type { ContentArticle } from "../services/contentTypes";
+import { publicArticleRouteSegment } from "../features/article/utils/formatArticle";
 import { categories } from "../data/publicCategories";
 import { useLang } from "../context/LangContext";
 import { useReaderAuth } from "../context/ReaderAuthContext";
@@ -29,7 +30,7 @@ export default function Navbar({ darkMode, toggleDark }: NavbarProps) {
   const [mobileOpen, setMobileOpen]   = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchActive, setSearchActive] = useState(false);
-  const [remoteResults, setRemoteResults] = useState<NewsItem[]>([]);
+  const [remoteResults, setRemoteResults] = useState<ContentArticle[]>([]);
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchFetched, setSearchFetched] = useState(false);
   const searchRef   = useRef<HTMLInputElement>(null);
@@ -156,24 +157,34 @@ export default function Navbar({ darkMode, toggleDark }: NavbarProps) {
     setMobileOpen(false);
   };
 
-  /* Live search — published articles via public API */
+    /* Live search — published articles via public API with AbortController */
   useEffect(() => {
     const q = searchQuery.trim();
     if (!searchActive || q.length < 2) {
       return;
     }
+    const controller = new AbortController();
     const handle = window.setTimeout(() => {
       setSearchLoading(true);
       setSearchFetched(false);
-      fetchPublicSearch(q, 12, lang)
-        .then((raw) => setRemoteResults(adaptArticles(raw, lang)))
-        .catch(() => setRemoteResults([]))
+      fetchPublicSearch(q, 12, lang, controller.signal)
+        .then((raw) => {
+          if (!controller.signal.aborted) setRemoteResults(adaptArticles(raw, lang));
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setRemoteResults([]);
+        })
         .finally(() => {
-          setSearchLoading(false);
-          setSearchFetched(true);
+          if (!controller.signal.aborted) {
+            setSearchLoading(false);
+            setSearchFetched(true);
+          }
         });
     }, 280);
-    return () => window.clearTimeout(handle);
+    return () => {
+      window.clearTimeout(handle);
+      controller.abort();
+    };
   }, [searchQuery, searchActive, lang]);
 
   const results = remoteResults;
@@ -330,7 +341,7 @@ export default function Navbar({ darkMode, toggleDark }: NavbarProps) {
                           key={String(item.id)}
                           className="nav-result-item"
                           onClick={() => {
-                            navigate(`/article/${item.id}`);
+                            navigate(`/article/${publicArticleRouteSegment(item)}`);
                             setSearchActive(false);
                             setSearchQuery("");
                           }}

@@ -4,6 +4,7 @@ import { categories } from "../../../../data/publicCategories";
 import { buildCategoryMetadata } from "../../../../features/category/seo/metadata";
 import { buildCategoryCollectionJsonLd } from "../../../../features/category/seo/schema";
 import { categoryDek, categoryHeadline } from "../../../../features/category/server/categoryFeed";
+import { publicArticleRouteSegment } from "../../../../features/article/utils/formatArticle";
 import { adaptArticles } from "../../../../services/articleAdapter";
 import { fetchPublicArticlesPage } from "../../../../lib/serverPublicApi";
 import { getServerUiLang } from "../../../../lib/serverLocale";
@@ -84,7 +85,7 @@ export default async function CategoryPage(
           ) : null}
           {list.map((item) => (
             <article key={String(item.id)} className={`card-default ${styles.cardBody}`}>
-              <Link href={`/article/${item.id}`} className={styles.cardLink}>
+              <Link href={`/article/${publicArticleRouteSegment(item)}`} prefetch={false} className={styles.cardLink}>
                 <div className={styles.cardMedia}>
                   <ArticleImage
                     src={item.image}

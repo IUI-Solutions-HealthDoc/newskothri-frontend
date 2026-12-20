@@ -103,7 +103,7 @@ export async function fetchPublishedArticlesPage(opts: {
     if (opts.locale) params.set("locale", opts.locale);
     if (opts.latestDays) params.set("latestDays", String(opts.latestDays));
     const signal = opts.signal ?? apiFetchSignal() ?? undefined;
-    const res = await fetch(publicUrl(`${BASE}/articles?${params}`), { cache: "no-store", signal });
+    const res = await fetch(publicUrl(`${BASE}/articles?${params}`), { signal });
     if (!res.ok) return { articles: [], total: 0, page: Number(opts.page) || 1 };
     const data = (await res.json()) as { articles?: BackendArticle[]; total?: number; page?: number };
     return {
@@ -127,7 +127,7 @@ export async function fetchArticleById(
     const qs = params.toString();
     const res = await fetch(
       publicUrl(`${BASE}/articles/${enc}${qs ? `?${qs}` : ""}`),
-      { cache: "no-store", signal: apiFetchSignal() }
+      { signal: apiFetchSignal() }
     );
     if (!res.ok) return null;
     const data = await res.json();
@@ -148,7 +148,6 @@ export async function fetchRecommendedForArticle(
     if (opts.locale) params.set("locale", opts.locale);
     const enc = encodeURIComponent(String(articleId || "").trim());
     const res = await fetch(publicUrl(`${BASE}/articles/${enc}/recommendations?${params}`), {
-      cache: "no-store",
       signal: apiFetchSignal(),
     });
     if (!res.ok) return [];
@@ -166,7 +165,6 @@ export async function fetchBreakingArticles(limit = 20, locale?: "hi" | "en"): P
     params.set("limit", String(Math.min(limit, 50)));
     if (locale) params.set("locale", locale);
     const res = await fetch(publicUrl(`${BASE}/breaking?${params}`), {
-      cache: "no-store",
       signal: apiFetchSignal(),
     });
     if (!res.ok) return [];
@@ -199,7 +197,12 @@ export async function fetchPublishedVideos(opts: {
   }
 }
 
-export async function fetchPublicSearch(q: string, limit = 15, locale?: "hi" | "en"): Promise<BackendArticle[]> {
+export async function fetchPublicSearch(
+  q: string,
+  limit = 15,
+  locale?: "hi" | "en",
+  signal?: AbortSignal
+): Promise<BackendArticle[]> {
   const query = q.trim();
   if (query.length < 2) return [];
   try {
@@ -208,8 +211,7 @@ export async function fetchPublicSearch(q: string, limit = 15, locale?: "hi" | "
     params.set("limit", String(Math.min(limit, 30)));
     if (locale) params.set("locale", locale);
     const res = await fetch(publicUrl(`${BASE}/search?${params}`), {
-      cache: "no-store",
-      signal: apiFetchSignal(),
+      signal: signal ?? apiFetchSignal(),
     });
     if (!res.ok) return [];
     const data = await res.json();

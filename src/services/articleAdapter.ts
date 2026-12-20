@@ -12,6 +12,7 @@ const CAT_HI: Record<string, string> = {
   krishi:     "कृषि",
   business:   "व्यापार",
   manoranjan: "मनोरंजन",
+  lifestyle:  "लाइफ़स्टाइल",
 };
 
 const CAT_EN: Record<string, string> = {
@@ -23,6 +24,7 @@ const CAT_EN: Record<string, string> = {
   krishi:     "Agriculture",
   business:   "Business",
   manoranjan: "Entertainment",
+  lifestyle:  "Lifestyle",
 };
 
 function relativeTime(dateStr?: string): { hi: string; en: string } {
