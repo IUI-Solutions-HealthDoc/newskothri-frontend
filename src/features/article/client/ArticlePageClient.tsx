@@ -3,14 +3,13 @@
 import { m, useScroll, useSpring } from "framer-motion";
 import {
   ArrowLeft,
-  ArrowUp,
   Bookmark,
   Link2,
   Loader2,
   Share2,
   ThumbsUp,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IconWhatsApp, IconXLogo } from "../../../components/icons/ShareBrandIcons";
 import { useLang } from "../../../context/LangContext";
@@ -49,8 +48,14 @@ export default function ArticlePageClient({
     setImgErr,
     recommendedArticles,
     mostReadSidebar,
-    showBackTop,
   } = useArticle(articleId, initialArticle, initialRelated);
+  const [pageUrl, setPageUrl] = useState("");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setPageUrl(window.location.href);
+    }
+  }, [articleId]);
 
   const { copied, handleCopyLink, handleUnifiedMobileShare } = useArticleClipboard();
 
@@ -106,7 +111,6 @@ export default function ArticlePageClient({
   const showMarket = isBusinessArticle(article);
   const sideRelated = recommendedArticles.slice(0, 8);
   const stripItems = recommendedArticles.slice(0, 8);
-  const pageUrl = typeof window !== "undefined" ? window.location.href : "";
 
   return (
     <m.div
@@ -118,7 +122,9 @@ export default function ArticlePageClient({
       {jsonLd != null && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       )}
       <m.div
@@ -167,18 +173,6 @@ export default function ArticlePageClient({
           showMarket={showMarket}
         />
       </div>
-      {showBackTop && (
-        <m.button
-          type="button"
-          className="article-back-top"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        >
-          <ArrowUp size={16} />
-        </m.button>
-      )}
       <div className="article-mobile-share-strip" role="toolbar" aria-label={t("शेयर", "Share")}>
         <button
           type="button"

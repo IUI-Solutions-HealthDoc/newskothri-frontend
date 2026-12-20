@@ -91,18 +91,18 @@ export default async function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9323779736575532"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-        />
       </head>
       <body suppressHydrationWarning>
         <AppProviders initialLang={initialLang}>
           <AppChrome>{children}</AppChrome>
         </AppProviders>
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9323779736575532"
+          crossOrigin="anonymous"
+          strategy="lazyOnload"
+        />
+        {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
       </body>
-      {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
     </html>
   );
 }

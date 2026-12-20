@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { Link, useNavigate } from "react-router-dom";
 import { m } from "framer-motion";
@@ -94,6 +94,11 @@ export default function ArticleContent({
 }) {
   const navigate = useNavigate();
   const sl = shareLabels(t);
+  const [canNativeShare, setCanNativeShare] = useState(false);
+
+  useEffect(() => {
+    setCanNativeShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
+  }, []);
   const slugList =
     article.categorySlugs?.length ? article.categorySlugs : [article.categorySlug];
   const time = lang === "hi" ? article.time : article.timeEn;
@@ -292,7 +297,7 @@ export default function ArticleContent({
             <Link2 size={18} aria-hidden strokeWidth={2} />
             {copied ? sl.copied : sl.copyLink}
           </button>
-          {"share" in navigator && (
+          {canNativeShare && (
             <button type="button" className="art-share-btn-full art-share-native" onClick={() => nativeShare(title, pageUrl)}>
               <Share2 size={18} aria-hidden strokeWidth={2} /> {t("अन्य", "More")}
             </button>

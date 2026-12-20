@@ -88,7 +88,7 @@ function buildContentSecurityPolicy(): string {
     `script-src ${scriptSrc.join(" ")}`,
     `connect-src ${connectSrc.join(" ")}`,
     `img-src ${imgSrc.join(" ")}`,
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://accounts.google.com",
     "font-src 'self' data:",
     `frame-src ${frameSrc.join(" ")}`,
     "media-src 'self' blob:",
@@ -112,7 +112,7 @@ export function getSecurityHeaders(): SecurityHeader[] {
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "X-DNS-Prefetch-Control", value: "on" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-    { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+    { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
     {
       key: "Permissions-Policy",
       value: "camera=(), microphone=(), geolocation=()",

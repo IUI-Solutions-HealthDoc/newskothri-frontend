@@ -104,7 +104,10 @@ export default async function CategoryPage(
         </section>
         <InfinitePublicArticleList {...infiniteListProps} />
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
     </main>
   );
 }

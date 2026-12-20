@@ -65,7 +65,10 @@ export default async function Home({ params }: HomeProps) {
 
   return (
     <main className={styles.homeMain}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <HeroSection initialStories={feed.slice(0, 4)} initialLocale={locale} />
       <div className={`section-inner ${styles.sectionStack}`}>
         <HomeDiscoverRow />
