@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
+import Link from "next/link";
 import { useNavigate } from "react-router-dom";
 import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Clock, ArrowUpRight, Zap, Eye, Pause, Play } from "lucide-react";
@@ -42,7 +43,6 @@ export default function HeroSection({
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [imgErr, setImgErr] = useState<Record<string | number, boolean>>({});
-  const [heroAspect, setHeroAspect] = useState<Record<string | number, number>>({});
   const { lang, t } = useLang();
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
@@ -76,16 +76,6 @@ export default function HeroSection({
     const clamped = len === 0 ? 0 : Math.min(Math.max(0, idx), len - 1);
     setActiveIdx(clamped);
   }, [stories.length]);
-
-  const handleHeroImgLoad = useCallback(
-    (storyId: string | number, e: React.SyntheticEvent<HTMLImageElement>) => {
-      const { naturalWidth, naturalHeight } = e.currentTarget;
-      if (naturalWidth > 0 && naturalHeight > 0) {
-        setHeroAspect((prev) => ({ ...prev, [storyId]: naturalWidth / naturalHeight }));
-      }
-    },
-    []
-  );
 
   const displayIdx =
     stories.length === 0 ? 0 : Math.min(activeIdx, stories.length - 1);
@@ -210,12 +200,10 @@ export default function HeroSection({
                 exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
                 transition={reduceMotion ? { duration: 0 } : { delay: 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
-                <h1
-                  className="hero-cin-headline"
-                  onClick={() => navigate(articleUrl)}
-                  style={{ cursor: "pointer" }}
-                >
-                  {title}
+                <h1 className="hero-cin-headline">
+                  <Link href={articleUrl} style={{ color: "inherit", textDecoration: "none" }}>
+                    {title}
+                  </Link>
                 </h1>
               </m.div>
             </AnimatePresence>
@@ -223,12 +211,7 @@ export default function HeroSection({
 
           <div
             className="hero-cin-media-band"
-            style={{
-              ...(heroAspect[story.id]
-                ? { aspectRatio: String(heroAspect[story.id]) }
-                : undefined),
-              cursor: "pointer",
-            }}
+            style={{ cursor: "pointer" }}
             onClick={() => navigate(articleUrl)}
             role="link"
             tabIndex={0}
@@ -261,7 +244,6 @@ export default function HeroSection({
                     loading="eager"
                     fetchPriority="high"
                     style={{ width: "100%", height: "100%" }}
-                    onLoad={(e) => handleHeroImgLoad(story.id, e)}
                     onError={() => setImgErr((e) => ({ ...e, [story.id]: true }))}
                   />
                 ) : (
@@ -327,7 +309,7 @@ export default function HeroSection({
                 <m.article
                   key={String(s.id)}
                   className={`hero-cin-side-item${displayIdx === i ? " active" : ""}`}
-                  initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+                  initial={false}
                   animate={{ opacity: 1, x: 0 }}
                   transition={reduceMotion ? { duration: 0 } : { delay: 0.1 + i * 0.08, duration: 0.4 }}
                   onClick={() => goTo(i)}

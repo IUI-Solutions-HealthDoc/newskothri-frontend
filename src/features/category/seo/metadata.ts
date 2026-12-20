@@ -11,8 +11,9 @@ export function buildCategoryMetadata(slug: string, lang: UiLang): Metadata {
 
   const title =
     slug === "latest"
-      ? pickCopy(lang, `ताज़ा खबरें — ${brand}`, `Latest News — ${brand}`)
-      : pickCopy(lang, `${label} — ${brand}`, `${label} News — ${brand}`);
+      ? pickCopy(lang, "ताज़ा खबरें", "Latest News")
+      : pickCopy(lang, label, `${label} News`);
+  const fullTitle = `${title} | ${brand}`;
 
   const description =
     slug === "latest"
@@ -38,14 +39,14 @@ export function buildCategoryMetadata(slug: string, lang: UiLang): Metadata {
     alternates: { canonical: canonicalPath },
     openGraph: {
       type: "website",
-      title,
+      title: fullTitle,
       description,
       url: canonicalPath,
       siteName: brand,
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
     },
     keywords,

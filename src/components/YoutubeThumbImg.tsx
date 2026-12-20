@@ -50,7 +50,7 @@ function ResolvedYoutubeThumb({
       width={1280}
       height={720}
       sizes={sizes}
-      quality={65}
+      unoptimized
       loading="lazy"
       decoding="async"
       onError={() => {

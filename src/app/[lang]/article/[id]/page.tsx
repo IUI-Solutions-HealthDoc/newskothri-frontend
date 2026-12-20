@@ -9,7 +9,7 @@ import { sanitizeServerArticle } from "../../../../features/article/server/sanit
 import { toServerUiLang } from "../../../../lib/serverLocale";
 
 /** Cache the server-rendered article briefly while keeping editorial updates timely. */
-export const revalidate = 60;
+export const revalidate = 300;
 
 /** No build-time list: each page renders on first request, then is cached and revalidated (ISR). */
 export function generateStaticParams() {

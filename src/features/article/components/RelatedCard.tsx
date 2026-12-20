@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Clock } from "lucide-react";
 import type { NewsItem } from "../types/article";
-import { categoryColors } from "../utils/formatArticle";
+import { categoryColors, publicArticleRouteSegment } from "../utils/formatArticle";
 import ArticleImage from "../../../components/ArticleImage";
 
 export default function RelatedCard({ item, lang }: { item: NewsItem; lang: string }) {
@@ -15,7 +15,8 @@ export default function RelatedCard({ item, lang }: { item: NewsItem; lang: stri
   const color = categoryColors[item.categorySlug] || "#BB1919";
   return (
     <Link
-      href={`/article/${item.id}`}
+      href={`/article/${publicArticleRouteSegment(item)}`}
+      prefetch={false}
       className="aside-related-card aside-related-card--premium"
       aria-label={title}
     >

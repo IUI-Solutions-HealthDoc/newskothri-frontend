@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Clock, Link2 } from "lucide-react";
 import { IconFacebook, IconWhatsApp, IconXLogo } from "../../../components/icons/ShareBrandIcons";
 import type { NewsItem } from "../types/article";
-import { categoryColors } from "../utils/formatArticle";
+import { categoryColors, publicArticleRouteSegment } from "../utils/formatArticle";
 import { shareToFacebook, shareToTwitter, shareToWhatsApp } from "../utils/share";
 import { shareLabels } from "../../../i18n/siteCopy";
 
@@ -72,7 +72,7 @@ export default function ArticleSidebar({
               const mColor = categoryColors[item.categorySlug] || "#BB1919";
               return (
                 <li key={String(item.id)}>
-                  <Link href={`/article/${item.id}`} className="aside-mostread-item">
+                  <Link href={`/article/${publicArticleRouteSegment(item)}`} prefetch={false} className="aside-mostread-item">
                     <span className="aside-mostread-num">{String(i + 1).padStart(2, "0")}</span>
                     <div className="aside-mostread-body">
                       <span className="aside-mostread-cat" style={{ color: mColor }}>{mCat}</span>

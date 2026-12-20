@@ -39,6 +39,9 @@ export default function ArticleImage({
   onLoad,
   onError,
 }: ArticleImageProps) {
+  const isPriority = fetchPriority === "high";
+  const decoding = isPriority ? "sync" : "async";
+
   if (fill) {
     return (
       <Image
@@ -47,10 +50,11 @@ export default function ArticleImage({
         className={className}
         fill
         sizes={sizes}
-        loading={loading}
+        priority={isPriority}
+        loading={isPriority ? undefined : loading}
         fetchPriority={fetchPriority}
         quality={quality}
-        decoding="async"
+        decoding={decoding}
         onLoad={onLoad}
         onError={onError}
       />
@@ -65,10 +69,11 @@ export default function ArticleImage({
       height={imageSize(height, FALLBACK_HEIGHT)}
       className={className}
       sizes={sizes}
-      loading={loading}
+      priority={isPriority}
+      loading={isPriority ? undefined : loading}
       fetchPriority={fetchPriority}
       quality={quality}
-      decoding="async"
+      decoding={decoding}
       style={{ width: "100%", height: "auto", ...style }}
       onLoad={onLoad}
       onError={onError}

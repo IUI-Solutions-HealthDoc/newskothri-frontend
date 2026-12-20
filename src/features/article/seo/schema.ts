@@ -1,6 +1,7 @@
 import { siteName, toAbsoluteUrl } from "../../../lib/seo/metadataHelpers";
 import { getArticle } from "../server/getArticle";
 import { publicArticleRouteSegment } from "../utils/formatArticle";
+import { withPublicOrigin } from "../../../config/publicApi";
 
 /**
  * Schema.org NewsArticle JSON-LD for server-rendered injection on article routes.
@@ -16,7 +17,8 @@ export async function buildNewsArticleJsonLd(id: string): Promise<Record<string,
   const description = hiPrimary
     ? String(article.metaDescriptionHi || "").trim() || article.summaryHi || article.summary || ""
     : String(article.metaDescription || "").trim() || article.summary || article.summaryHi || "";
-  const imageUrl = article.images?.[0]?.url ? toAbsoluteUrl(article.images[0].url) : undefined;
+  const heroImg = article.images?.find((i) => i.isHero) ?? article.images?.[0];
+  const imageUrl = heroImg?.url ? toAbsoluteUrl(withPublicOrigin(heroImg.url)) : undefined;
   const publicId = publicArticleRouteSegment({
     _id: article._id,
     articleNumber: article.articleNumber,
@@ -53,7 +55,7 @@ export async function buildNewsArticleJsonLd(id: string): Promise<Record<string,
     };
     const avatarPath = article.author?.avatar ? String(article.author.avatar).trim() : "";
     if (avatarPath) {
-      const authorImage = toAbsoluteUrl(avatarPath);
+      const authorImage = toAbsoluteUrl(withPublicOrigin(avatarPath));
       if (authorImage) authorObj.image = authorImage;
     }
     jsonLd.author = authorObj;

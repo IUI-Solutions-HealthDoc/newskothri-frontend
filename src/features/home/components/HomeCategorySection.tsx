@@ -3,7 +3,7 @@ import { Clock } from "lucide-react";
 import type { ContentArticle } from "../../../services/contentTypes";
 import { homeSections } from "../config/sections";
 import { dek, headline } from "../server/homeFeed";
-import { categoryColors } from "../../article/utils/formatArticle";
+import { categoryColors, publicArticleRouteSegment } from "../../article/utils/formatArticle";
 import ArticleImage from "../../../components/ArticleImage";
 import styles from "./home-category-section.module.css";
 
@@ -45,14 +45,14 @@ export default function HomeCategorySection({
         <h2 id={`home-cat-${section.slug}`} className={styles.headTitle}>
           {sectionTitle}
         </h2>
-        <Link href={`/category/${section.slug}`} className={styles.moreLink}>
+        <Link href={`/category/${section.slug}`} prefetch={false} className={styles.moreLink}>
           {moreLabel}
         </Link>
       </header>
 
       <div className={styles.panel}>
         <article>
-          <Link href={`/article/${lead.id}`} className={styles.leadLink}>
+          <Link href={`/article/${publicArticleRouteSegment(lead)}`} prefetch={false} className={styles.leadLink}>
             <div className={styles.leadMedia}>
               <ArticleImage
                 src={lead.image}
@@ -87,7 +87,8 @@ export default function HomeCategorySection({
               return (
                 <Link
                   key={String(item.id)}
-                  href={`/article/${item.id}`}
+                  href={`/article/${publicArticleRouteSegment(item)}`}
+                  prefetch={false}
                   className={styles.sideItem}
                 >
                   <span className={styles.sideNum} style={{ color }}>
@@ -124,7 +125,12 @@ export default function HomeCategorySection({
             const itemTitle = headline(item, locale);
             const itemTime = locale === "hi" ? item.time : item.timeEn;
             return (
-              <Link key={String(item.id)} href={`/article/${item.id}`} className={styles.moreCard}>
+              <Link
+                key={String(item.id)}
+                href={`/article/${publicArticleRouteSegment(item)}`}
+                prefetch={false}
+                className={styles.moreCard}
+              >
                 <div className={styles.moreCardMedia}>
                   <ArticleImage
                     src={item.image}

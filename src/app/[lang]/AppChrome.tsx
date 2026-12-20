@@ -32,11 +32,10 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
     root.style.colorScheme = dark ? "dark" : "light";
   };
 
-  /** Unlock scroll after menu/share modals; reset position on route change (mobile). */
+  /** Unlock scroll after menu/share modals without overriding Next.js back-button scroll restoration. */
   useEffect(() => {
     document.body.style.overflow = "";
     document.body.style.removeProperty("overflow");
-    window.scrollTo(0, 0);
   }, [pathname]);
 
   const toggleDark = () => {

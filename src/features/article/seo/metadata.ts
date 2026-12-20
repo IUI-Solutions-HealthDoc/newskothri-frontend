@@ -8,6 +8,7 @@ import {
 import type { ServerUiLang } from "../../../lib/serverLocale";
 import { getArticle } from "../server/getArticle";
 import { publicArticleRouteSegment } from "../utils/formatArticle";
+import { withPublicOrigin } from "../../../config/publicApi";
 
 export async function buildArticleMetadata(id: string, uiLang: ServerUiLang = "hi"): Promise<Metadata> {
   const article = await getArticle(id);
@@ -46,8 +47,9 @@ export async function buildArticleMetadata(id: string, uiLang: ServerUiLang = "h
 
   const keywords = String(article.metaKeywords || "").trim();
 
-  const imagePath = article.images?.[0]?.url;
-  const imageUrl = imagePath ? toAbsoluteUrl(imagePath) : undefined;
+  const heroImg = article.images?.find((i) => i.isHero) ?? article.images?.[0];
+  const imagePath = heroImg?.url;
+  const imageUrl = imagePath ? toAbsoluteUrl(withPublicOrigin(imagePath)) : undefined;
 
   const meta: Metadata = {
     title,

@@ -81,7 +81,7 @@ export default function SiteFooter() {
             <ul className="footer-premium-links">
               {browseCats.map((c) => (
                 <li key={c.slug}>
-                  <Link to={`/category/${c.slug}`} className="footer-premium-cat-link">
+                  <Link to={`/category/${c.slug}`} prefetch={false} className="footer-premium-cat-link">
                     <span
                       className="footer-premium-cat-dot"
                       style={{ background: CAT_COLOR[c.slug] || "var(--brand-red)" }}
@@ -120,7 +120,7 @@ export default function SiteFooter() {
               {company.map((row, i) => (
                 <li key={i}>
                   {row.to ? (
-                    <Link to={row.to} className="footer-premium-text-link">
+                    <Link to={row.to} prefetch={false} className="footer-premium-text-link">
                       {lang === "hi" ? row.hi : row.en}
                     </Link>
                   ) : (
