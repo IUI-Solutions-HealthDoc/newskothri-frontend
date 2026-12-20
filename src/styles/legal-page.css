@@ -1,0 +1,236 @@
+/* Route-scoped legal & shared reader policy styles (Privacy / Terms / Cookies / Institutional) */
+
+.privacy-page {
+  background:
+    radial-gradient(1000px 320px at 50% -180px, color-mix(in srgb, var(--brand-red) 6%, transparent), transparent 72%),
+    var(--bg);
+}
+
+.privacy-page-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: var(--sp-6);
+  padding-bottom: calc(var(--sp-20) + var(--kn-bottom-nav-h, 0px));
+}
+
+.privacy-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand-red);
+  font-family: var(--font-ui);
+  margin: 0;
+}
+
+.privacy-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  color: var(--ink-900);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.privacy-updated {
+  font-size: 14px;
+  color: var(--ink-500);
+  margin-bottom: 32px;
+  font-family: var(--font-ui);
+}
+
+.privacy-section {
+  margin-bottom: 28px;
+  color: var(--ink-700);
+  line-height: 1.7;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--card-border) 90%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card-bg) 98%, var(--bg-secondary) 2%) 0%,
+    var(--card-bg) 100%
+  );
+  box-shadow: var(--shadow-ui-rest);
+  text-wrap: pretty;
+}
+
+.privacy-section p {
+  margin: 0;
+}
+
+.privacy-h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--ink-900);
+  font-family: var(--font-ui);
+}
+
+.privacy-back {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--card-border);
+}
+
+.privacy-back-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-family: var(--font-ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-back-link:hover {
+  color: var(--ink-900);
+}
+
+/* Premium legal page enhancements */
+.legal-page .privacy-page-inner {
+  max-width: 900px;
+}
+
+.legal-lead {
+  margin: 0 0 16px;
+  color: var(--ink-700);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.legal-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.legal-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--card-border) 90%, transparent);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font: 700 12px/1 var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card-bg) 97%, var(--bg-secondary) 3%) 0%,
+    color-mix(in srgb, var(--card-bg) 90%, var(--bg-secondary) 10%) 100%
+  );
+}
+
+.legal-page .privacy-section {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+}
+
+.legal-page .privacy-section + .privacy-section {
+  margin-top: 0;
+}
+
+.legal-page .privacy-section p + p {
+  margin-top: 10px;
+}
+
+.legal-note-section {
+  border-left: 3px solid color-mix(in srgb, var(--brand-red) 60%, transparent);
+}
+
+/* Dark theme overrides */
+[data-theme="dark"] .privacy-page {
+  background:
+    radial-gradient(1100px 360px at 50% -190px, color-mix(in srgb, var(--brand-red) 10%, transparent), transparent 74%),
+    radial-gradient(700px 260px at 100% -8%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 64%),
+    var(--bg);
+}
+
+[data-theme="dark"] .privacy-page-inner {
+  color: var(--ink-800);
+}
+
+[data-theme="dark"] .privacy-title {
+  color: #f4eee7;
+}
+
+[data-theme="dark"] .privacy-h2 {
+  color: var(--ink-700);
+}
+
+[data-theme="dark"] .privacy-section p {
+  color: #ddd3c6;
+}
+
+[data-theme="dark"] .privacy-updated {
+  color: #cdbfae;
+}
+
+[data-theme="dark"] .privacy-section {
+  border-color: color-mix(in srgb, var(--card-border) 80%, rgba(255, 255, 255, 0.08));
+  box-shadow: var(--shadow-ui-rest), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+[data-theme="dark"] .privacy-back-link {
+  color: var(--ink-800);
+  border-color: color-mix(in srgb, var(--card-border) 76%, rgba(255, 255, 255, 0.1));
+}
+
+[data-theme="dark"] .privacy-back-link:hover {
+  color: #fff4f2;
+  border-color: color-mix(in srgb, var(--brand-red) 60%, rgba(255, 255, 255, 0.12));
+}
+
+@media (min-width: 1024px) {
+  .privacy-page-inner {
+    padding-top: var(--sp-8);
+  }
+}
+
+@media (max-width: 900px) {
+  .privacy-page-inner {
+    padding-left: max(12px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(12px, env(safe-area-inset-right, 0px)) !important;
+    padding-bottom: max(20px, calc(var(--kn-bottom-nav-h, 72px) + 12px + env(safe-area-inset-bottom, 0px)));
+  }
+
+  .privacy-section {
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .privacy-page-inner {
+    padding-top: var(--sp-4);
+    border-radius: 12px;
+  }
+
+  .legal-page .privacy-page-inner {
+    max-width: 100%;
+  }
+
+  .legal-lead {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .legal-page .privacy-section {
+    padding: 13px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .privacy-page {
+    padding-top: var(--kn-page-top);
+  }
+
+  .privacy-title {
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .privacy-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 12px !important;
+  }
+}

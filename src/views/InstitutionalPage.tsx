@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Building2, ArrowRight } from "lucide-react";
 import { getInstitutionalContent } from "../content/institutionalContent";
+import "../styles/legal-page.css";
+import "../styles/institutional-page.css";
 
 export type InstitutionalKind = "about" | "mission" | "vision";
 
