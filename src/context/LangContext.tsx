@@ -1,8 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import { normalizePathname } from "../lib/routerShim";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 type Lang = "hi" | "en";
 
@@ -39,37 +37,40 @@ export function LangProvider({
   children: React.ReactNode;
   initialLang?: Lang;
 }) {
-  const pathname = normalizePathname(usePathname() || "/");
   const [lang, setLangState] = useState<Lang>(initialLang);
 
   useEffect(() => {
     setLangState(initialLang);
   }, [initialLang]);
 
-  const pushLang = (next: Lang) => {
-    if (next === lang) return;
-    persistLangCookie(next);
-    setLangState(next);
-    // Each language is its own pre-rendered tree (see src/proxy.ts), so load the page fresh.
-    if (pathname.startsWith("/article/")) {
-      window.location.assign("/");
-    } else {
-      window.location.reload();
-    }
-  };
-
-  const setLang = (next: Lang) => pushLang(next);
-
-  const toggleLang = () => pushLang(lang === "hi" ? "en" : "hi");
-
-  // Helper: pick hi or en string based on current lang
-  const t = (hi: string, en: string) => (lang === "hi" ? hi : en);
-
-  return (
-    <LangContext.Provider value={{ lang, toggleLang, setLang, t }}>
-      {children}
-    </LangContext.Provider>
+  const setLang = useCallback(
+    (next: Lang) => {
+      if (next === lang) return;
+      persistLangCookie(next);
+      setLangState(next);
+      // Each language is its own pre-rendered tree (see src/proxy.ts), so load the page fresh.
+      const pathname = typeof window !== "undefined" ? window.location.pathname : "";
+      if (pathname.startsWith("/article/")) {
+        window.location.assign("/");
+      } else {
+        window.location.reload();
+      }
+    },
+    [lang]
   );
+
+  const toggleLang = useCallback(() => {
+    setLang(lang === "hi" ? "en" : "hi");
+  }, [lang, setLang]);
+
+  const t = useCallback((hi: string, en: string) => (lang === "hi" ? hi : en), [lang]);
+
+  const value = useMemo(
+    () => ({ lang, toggleLang, setLang, t }),
+    [lang, toggleLang, setLang, t]
+  );
+
+  return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 
 export const useLang = () => useContext(LangContext);

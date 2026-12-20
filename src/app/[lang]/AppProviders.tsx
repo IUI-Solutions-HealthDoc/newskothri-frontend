@@ -1,12 +1,9 @@
 "use client";
 
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import { LazyMotion } from "framer-motion";
 import { LangProvider } from "../../context/LangContext";
 import { ReaderAuthProvider } from "../../context/ReaderAuthContext";
-import { getGoogleWebClientId } from "../../lib/googleClientId";
 
-const googleClientId = getGoogleWebClientId();
 const loadMotionFeatures = () => import("../../lib/motionFeatures").then((mod) => mod.default);
 
 export default function AppProviders({
@@ -18,15 +15,9 @@ export default function AppProviders({
 }) {
   return (
     <LazyMotion features={loadMotionFeatures}>
-    <LangProvider initialLang={initialLang}>
-      <ReaderAuthProvider>
-        {googleClientId ? (
-          <GoogleOAuthProvider clientId={googleClientId}>{children}</GoogleOAuthProvider>
-        ) : (
-          children
-        )}
-      </ReaderAuthProvider>
-    </LangProvider>
+      <LangProvider initialLang={initialLang}>
+        <ReaderAuthProvider>{children}</ReaderAuthProvider>
+      </LangProvider>
     </LazyMotion>
   );
 }

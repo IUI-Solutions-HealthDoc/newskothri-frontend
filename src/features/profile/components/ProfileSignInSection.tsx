@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GoogleLogin } from "@react-oauth/google";
+import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
+import { getGoogleWebClientId } from "../../../lib/googleClientId";
+
+const googleClientId = getGoogleWebClientId();
 
 type TFn = (hi: string, en: string) => string;
 
@@ -82,16 +85,18 @@ export default function ProfileSignInSection({
       <div className={`profile-card profile-signin-card${signingIn ? " is-busy" : ""}`} aria-busy={signingIn}>
         <h3 className="profile-signin-card-title">{t("Google से सुरक्षित साइन-इन", "Secure sign-in with Google")}</h3>
         <div ref={wrapRef} className="profile-google-wrap">
-          {googleSignInEnabled ? (
-            <GoogleLogin
-              onSuccess={onGoogleSuccess}
-              onError={onGoogleError}
-              size="large"
-              width={googleBtnWidth}
-              text="continue_with"
-              theme="outline"
-              useOneTap={false}
-            />
+          {googleSignInEnabled && googleClientId ? (
+            <GoogleOAuthProvider clientId={googleClientId}>
+              <GoogleLogin
+                onSuccess={onGoogleSuccess}
+                onError={onGoogleError}
+                size="large"
+                width={googleBtnWidth}
+                text="continue_with"
+                theme="outline"
+                useOneTap={false}
+              />
+            </GoogleOAuthProvider>
           ) : (
             <div className="profile-alert" role="status">
               {t(

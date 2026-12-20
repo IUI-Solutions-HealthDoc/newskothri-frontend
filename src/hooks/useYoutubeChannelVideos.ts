@@ -28,6 +28,11 @@ export function useYoutubeChannelVideos({
   const [loading, setLoading] = useState(!initialVideos?.length);
 
   useEffect(() => {
+    // SSR already delivered channel videos — avoid firing a duplicate client fetch on mount.
+    if (initialVideos && initialVideos.length > 0) {
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
 
     (async () => {
