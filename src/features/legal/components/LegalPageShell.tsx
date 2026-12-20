@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import "../../../styles/legal-page.css";
 
 export default function LegalPageShell({
   kicker,
