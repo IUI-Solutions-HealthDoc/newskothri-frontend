@@ -37,22 +37,7 @@ body {
   max-width: 100%;
 }
 
-.article-body :where(img, video, iframe, embed) {
-  max-width: 100% !important;
-  height: auto !important;
-}
-
-.article-body :where(table, pre, .article-table-wrap) {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
 :where(
-  .article-body,
-  .article-deck,
-  .article-headline,
   .card-title,
   .card-summary,
   .section-title,
@@ -112,10 +97,6 @@ body {
     grid-template-columns: 1fr !important;
   }
 
-  .article-page {
-    padding-bottom: calc(var(--kn-bottom-nav-h) + var(--kn-article-strip-h, 0px) + var(--sp-8));
-  }
-
   /* Navbar: compact mobile pattern (also for 769–900 bridge) */
   .nav-main-tabs {
     display: none !important;
@@ -163,19 +144,9 @@ body {
   }
 
   /* Multi-column layouts → single column */
-  .article-page-layout,
   .cat-page-grid,
   .shows-page-grid {
     grid-template-columns: 1fr !important;
-  }
-
-  .article-share-section.article-share-section--desktop-only {
-    display: none !important;
-  }
-
-  .article-mobile-share-strip {
-    display: flex !important;
-    bottom: var(--kn-bottom-nav-h);
   }
 
   /* Horizontal story cards: shrink thumb on narrow screens */
@@ -254,25 +225,6 @@ a.card-link-reset,
   text-decoration: none;
   color: inherit;
   touch-action: manipulation;
-}
-
-.article-page--loading {
-  flex-direction: column;
-  gap: 14px;
-  min-height: min(72vh, 720px);
-  padding-bottom: calc(var(--kn-bottom-nav-h, 72px) + var(--kn-article-strip-h, 0px) + 24px);
-}
-
-.article-page-loading-spinner {
-  animation: spin 1s linear infinite;
-  color: var(--brand-red);
-}
-
-.article-page-loading-text {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
