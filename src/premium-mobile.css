@@ -340,42 +340,7 @@
   }
 }
 
-/* ── SHOWS PAGE — PREMIUM MOBILE ─────────────────────────────────── */
-@media (max-width: 768px) {
-
-  .shows-page-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .shows-page-card {
-    border-radius: 10px;
-  }
-
-  .shows-page-card-title {
-    font-size: 13px;
-    line-height: 1.38;
-  }
-
-  .shows-stats-row {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .shows-stat-card {
-    padding: 14px 10px;
-    border-radius: 10px;
-  }
-
-  .shows-stat-value {
-    font-size: 22px;
-    font-weight: 900;
-  }
-
-  .shows-stat-label {
-    font-size: 11px;
-  }
-}
+/* Shows mobile styles live in src/styles/shows-page.css (route-scoped). */
 
 /* ── FOOTER — PREMIUM MOBILE ─────────────────────────────────────── */
 @media (max-width: 768px) {

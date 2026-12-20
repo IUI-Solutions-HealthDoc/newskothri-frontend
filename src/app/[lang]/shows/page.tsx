@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../../../styles/shows-page.css";
 import ShowsPageClient from "../../../features/shows/client/ShowsPageClient";
 import { showsMetadata } from "../../../features/shows/seo/metadata";
 import { adaptYoutubeVideos } from "../../../lib/youtube/adaptYoutubeVideos";

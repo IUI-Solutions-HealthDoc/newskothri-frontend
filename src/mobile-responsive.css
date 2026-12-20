@@ -79,7 +79,6 @@ body {
   }
 
   .cat-page-body,
-  .shows-page-body,
   .homeMain,
   .profile-shell,
   .inst-page-inner,
@@ -144,8 +143,7 @@ body {
   }
 
   /* Multi-column layouts → single column */
-  .cat-page-grid,
-  .shows-page-grid {
+  .cat-page-grid {
     grid-template-columns: 1fr !important;
   }
 
