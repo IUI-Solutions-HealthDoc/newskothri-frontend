@@ -1,8 +1,5 @@
-"use client";
-
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Building2, ArrowRight } from "lucide-react";
-import { useLang } from "../context/LangContext";
 import { getInstitutionalContent } from "../content/institutionalContent";
 
 export type InstitutionalKind = "about" | "mission" | "vision";
@@ -18,11 +15,18 @@ const INSTITUTIONAL_PAGES: {
   { kind: "vision", path: "/vision", hi: "विज़न", en: "Vision" },
 ];
 
-export default function InstitutionalPage({ kind }: { kind: InstitutionalKind }) {
-  const { lang, t } = useLang();
+export default function InstitutionalPage({
+  kind,
+  lang = "hi",
+}: {
+  kind: InstitutionalKind;
+  lang?: "hi" | "en";
+}) {
   const isHi = lang === "hi";
+  const t = (hi: string, en: string) => (isHi ? hi : en);
   const content = getInstitutionalContent(kind, isHi ? "hi" : "en");
   const showAside = content.values.length > 0 || Boolean(content.asideNote.trim());
+  const team = content.team ?? [];
 
   return (
     <main className="inst-page article-page">
@@ -36,7 +40,7 @@ export default function InstitutionalPage({ kind }: { kind: InstitutionalKind })
           {INSTITUTIONAL_PAGES.map((page) => (
             <Link
               key={page.kind}
-              to={page.path}
+              href={page.path}
               className={`inst-pill${page.kind === kind ? " is-active" : ""}`}
               aria-current={page.kind === kind ? "page" : undefined}
             >
@@ -73,8 +77,31 @@ export default function InstitutionalPage({ kind }: { kind: InstitutionalKind })
               </aside>
             ) : null}
 
+            {team.length > 0 ? (
+              <section className="inst-team" aria-labelledby="inst-team-heading">
+                <h2 id="inst-team-heading" className="inst-team-heading">
+                  {content.teamHeading || t("संपादकीय नेतृत्व", "Editorial Leadership")}
+                </h2>
+                <div className="inst-team-grid">
+                  {team.map((member) => (
+                    <article key={member.name} className="inst-team-card">
+                      <header className="inst-team-card-head">
+                        <h3 className="inst-team-name">{member.name}</h3>
+                        <p className="inst-team-role">{member.role}</p>
+                      </header>
+                      <div className="inst-team-bio">
+                        {member.bio.map((paragraph, idx) => (
+                          <p key={idx}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
             <div className="inst-back privacy-back">
-              <Link to="/" className="inst-cta-link privacy-back-link">
+              <Link href="/" className="inst-cta-link privacy-back-link">
                 {t("होम पर लौटें", "Back to home")}
                 <ArrowRight size={16} strokeWidth={2.25} aria-hidden />
               </Link>
