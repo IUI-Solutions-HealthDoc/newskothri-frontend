@@ -1,4 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { readerGoogleAuth, readerMe, type ReaderAccount } from "../services/readerApi";
 
 interface ReaderAuthContextType {
@@ -22,71 +24,88 @@ const ReaderAuthContext = createContext<ReaderAuthContextType>({
 });
 
 const TOKEN_KEY = "kn-reader-token";
-const canUseStorage = typeof window !== "undefined";
 
 export function ReaderAuthProvider({ children }: { children: React.ReactNode }) {
-  const [token, setToken] = useState<string>(() => (canUseStorage ? localStorage.getItem(TOKEN_KEY) || "" : ""));
+  // Always start empty so SSR and initial client hydration match without mismatches.
+  const [token, setToken] = useState<string>("");
   const [reader, setReader] = useState<ReaderAccount | null>(null);
   const [loading, setLoading] = useState(true);
+  const tokenRef = useRef<string>("");
+  const skipNextAutoFetchRef = useRef<boolean>(false);
 
-  const refreshReader = async () => {
+  const refreshReader = useCallback(async (explicitToken?: string) => {
+    const activeToken = (explicitToken ?? tokenRef.current).trim();
     setLoading(true);
-    if (!token) {
+    if (!activeToken) {
       setReader(null);
       setLoading(false);
       return;
     }
     try {
-      const data = await readerMe(token);
+      const data = await readerMe(activeToken);
       setReader(data.reader);
     } catch {
-      if (canUseStorage) localStorage.removeItem(TOKEN_KEY);
+      if (typeof window !== "undefined") localStorage.removeItem(TOKEN_KEY);
+      tokenRef.current = "";
       setToken("");
       setReader(null);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    refreshReader();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
+    const saved = typeof window !== "undefined" ? localStorage.getItem(TOKEN_KEY) || "" : "";
+    tokenRef.current = saved;
+    if (saved) {
+      setToken(saved);
+    } else {
+      setLoading(false);
+    }
+  }, []);
 
-  const signInWithGoogleCredential = async (credential: string) => {
+  useEffect(() => {
+    if (!token) return;
+    if (skipNextAutoFetchRef.current) {
+      skipNextAutoFetchRef.current = false;
+      return;
+    }
+    void refreshReader(token);
+  }, [token, refreshReader]);
+
+  const signInWithGoogleCredential = useCallback(async (credential: string) => {
     setLoading(true);
     try {
       const data = await readerGoogleAuth(credential);
-      if (canUseStorage) localStorage.setItem(TOKEN_KEY, data.token);
+      if (typeof window !== "undefined") localStorage.setItem(TOKEN_KEY, data.token);
+      tokenRef.current = data.token;
+      skipNextAutoFetchRef.current = true;
       setToken(data.token);
       setReader(data.reader);
-      // Force hydration from /me to keep post-login state deterministic.
-      const me = await readerMe(data.token);
-      setReader(me.reader);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const logout = () => {
-    if (canUseStorage) localStorage.removeItem(TOKEN_KEY);
+  const logout = useCallback(() => {
+    if (typeof window !== "undefined") localStorage.removeItem(TOKEN_KEY);
+    tokenRef.current = "";
     setToken("");
     setReader(null);
     setLoading(false);
-  };
+  }, []);
 
   const value = useMemo(
     () => ({
       reader,
       token,
       loading,
-      // Token is the source of truth; reader may hydrate a moment later.
       isAuthenticated: Boolean(token),
       signInWithGoogleCredential,
-      refreshReader,
+      refreshReader: () => refreshReader(),
       logout,
     }),
-    [reader, token, loading]
+    [reader, token, loading, signInWithGoogleCredential, refreshReader, logout]
   );
 
   return <ReaderAuthContext.Provider value={value}>{children}</ReaderAuthContext.Provider>;

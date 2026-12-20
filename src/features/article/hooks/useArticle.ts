@@ -13,13 +13,27 @@ const CLIENT_BODY_SANITIZE = {
   ALLOWED_ATTR: ["href", "rel", "target", "class", "src", "alt", "width", "height", "loading", "decoding"],
 };
 
+const YT_COMMENT_RE = /<!--\s*kn-youtube-slot:(\d+)\s*-->/gi;
+
 /** Client-side fetches (in-app navigation fallback) are sanitized here; DOMPurify loads only when needed. */
 async function sanitizeClientArticle<T extends { body?: string; bodyHi?: string }>(raw: T): Promise<T> {
   const { default: DOMPurify } = await import("dompurify");
+  const clean = (html?: string) => {
+    if (!html) return html;
+    const prepared = html.replace(
+      YT_COMMENT_RE,
+      (_m, idx: string) => `<p class="article-youtube-slot article-youtube-slot-${idx}"></p>`
+    );
+    const sanitized = DOMPurify.sanitize(prepared, CLIENT_BODY_SANITIZE);
+    return sanitized.replace(
+      /<a\b([^>]*\btarget=["']_blank["'][^>]*)>/gi,
+      (m, attrs: string) => (/\brel=/i.test(attrs) ? m : `<a${attrs} rel="noopener noreferrer">`)
+    );
+  };
   return {
     ...raw,
-    body: raw.body ? DOMPurify.sanitize(raw.body, CLIENT_BODY_SANITIZE) : raw.body,
-    bodyHi: raw.bodyHi ? DOMPurify.sanitize(raw.bodyHi, CLIENT_BODY_SANITIZE) : raw.bodyHi,
+    body: clean(raw.body),
+    bodyHi: clean(raw.bodyHi),
   };
 }
 
