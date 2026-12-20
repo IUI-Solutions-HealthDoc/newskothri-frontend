@@ -1,18 +1,29 @@
 import type { Metadata } from "next";
-import { siteName, toAbsoluteUrl } from "../../../lib/seo/metadataHelpers";
-import InstitutionalRouteClient from "../InstitutionalRouteClient";
+import { getServerUiLang } from "../../../lib/serverLocale";
+import { localizedSiteName, toAbsoluteUrl } from "../../../lib/seo/metadataHelpers";
+import InstitutionalPage from "../../../views/InstitutionalPage";
 
-export const metadata: Metadata = {
-  title: "Mission",
-  description: "Mission — News Kothari.",
-  alternates: { canonical: toAbsoluteUrl("/mission") },
-  openGraph: {
-    title: `Mission | ${siteName}`,
-    description: "Mission — News Kothari.",
-    url: toAbsoluteUrl("/mission"),
-  },
-};
+type PageProps = { params: Promise<{ lang: string }> };
 
-export default function MissionPage() {
-  return <InstitutionalRouteClient kind="mission" />;
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const lang = await getServerUiLang(params);
+  const brand = localizedSiteName(lang);
+  const title = lang === "hi" ? "मिशन" : "Mission";
+  const description = lang === "hi" ? `मिशन — ${brand}` : `Mission — ${brand}.`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: toAbsoluteUrl("/mission") },
+    openGraph: {
+      title: `${title} | ${brand}`,
+      description,
+      url: toAbsoluteUrl("/mission"),
+    },
+  };
+}
+
+export default async function MissionPage({ params }: PageProps) {
+  const lang = await getServerUiLang(params);
+  return <InstitutionalPage kind="mission" lang={lang} />;
 }

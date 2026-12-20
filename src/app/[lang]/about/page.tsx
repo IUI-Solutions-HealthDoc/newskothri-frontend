@@ -1,20 +1,31 @@
 import type { Metadata } from "next";
-import { siteName, toAbsoluteUrl } from "../../../lib/seo/metadataHelpers";
-import InstitutionalRouteClient from "../InstitutionalRouteClient";
+import { getServerUiLang } from "../../../lib/serverLocale";
+import { localizedSiteName, toAbsoluteUrl } from "../../../lib/seo/metadataHelpers";
+import { getInstitutionalContent } from "../../../content/institutionalContent";
+import InstitutionalPage from "../../../views/InstitutionalPage";
 
-export const metadata: Metadata = {
-  title: "About us",
-  description:
-    "न्यूज़ कोठरी — आपके मोहल्ले की नुक्कड़ वाली चौपाल, जहाँ खबर, नज़रिया और भौकाल एक साथ मिलते हैं।",
-  alternates: { canonical: toAbsoluteUrl("/about") },
-  openGraph: {
-    title: `About us | ${siteName}`,
-    description:
-      "न्यूज़ कोठरी — खबरों का असली स्वाद, बिना फिल्टर के।",
-    url: toAbsoluteUrl("/about"),
-  },
-};
+type PageProps = { params: Promise<{ lang: string }> };
 
-export default function AboutPage() {
-  return <InstitutionalRouteClient kind="about" />;
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const lang = await getServerUiLang(params);
+  const brand = localizedSiteName(lang);
+  const content = getInstitutionalContent("about", lang);
+  const title = lang === "hi" ? "हमारे बारे में" : "About Us";
+  const description = content.lead;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: toAbsoluteUrl("/about") },
+    openGraph: {
+      title: `${title} | ${brand}`,
+      description,
+      url: toAbsoluteUrl("/about"),
+    },
+  };
+}
+
+export default async function AboutPage({ params }: PageProps) {
+  const lang = await getServerUiLang(params);
+  return <InstitutionalPage kind="about" lang={lang} />;
 }
