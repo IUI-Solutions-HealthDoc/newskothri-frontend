@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../../../../styles/article-extras.css";
 import ArticlePageClient from "../../../../features/article/client/ArticlePageClient";
 import { buildArticleMetadata } from "../../../../features/article/seo/metadata";
 import { buildNewsArticleJsonLd } from "../../../../features/article/seo/schema";

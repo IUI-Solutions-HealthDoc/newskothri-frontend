@@ -169,17 +169,8 @@ body {
     grid-template-columns: 1fr !important;
   }
 
-  .article-sidebar {
-    display: none !important;
-  }
-
   .article-share-section.article-share-section--desktop-only {
     display: none !important;
-  }
-
-  .article-related-mobile,
-  .article-mobile-share-strip {
-    display: block;
   }
 
   .article-mobile-share-strip {
