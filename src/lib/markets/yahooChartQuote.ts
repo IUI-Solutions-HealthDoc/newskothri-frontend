@@ -41,6 +41,7 @@ export async function fetchYahooChartQuote(
     const res = await fetch(url.toString(), {
       headers: { "User-Agent": USER_AGENT },
       next: { revalidate: revalidateSec },
+      signal: AbortSignal.timeout(4500),
     });
     if (!res.ok) return null;
 

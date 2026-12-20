@@ -5,6 +5,7 @@ import { adaptYoutubeVideos } from "../../../lib/youtube/adaptYoutubeVideos";
 import { fetchYoutubeChannelStats } from "../../../lib/youtube/fetchChannelStats";
 import { fetchYoutubeChannelVideos } from "../../../lib/youtube/fetchChannelVideos";
 
+export const revalidate = 3600;
 export const metadata: Metadata = showsMetadata;
 
 export default async function ShowsPage() {

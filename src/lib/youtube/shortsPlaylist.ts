@@ -6,7 +6,7 @@ export function shortsPlaylistIdFromChannelId(channelId: string): string | null 
 }
 
 const PLAYLIST_PAGE_SIZE = 50;
-const MAX_SHORTS = 500;
+const MAX_SHORTS = 150;
 
 /** All video IDs listed in the channel’s Shorts playlist. */
 export async function fetchShortsVideoIds(
@@ -28,7 +28,10 @@ export async function fetchShortsVideoIds(
     url.searchParams.set("key", apiKey);
     if (pageToken) url.searchParams.set("pageToken", pageToken);
 
-    const res = await fetch(url.toString(), { next: { revalidate: revalidateSec } });
+    const res = await fetch(url.toString(), {
+      next: { revalidate: revalidateSec },
+      signal: AbortSignal.timeout(8000),
+    });
     if (!res.ok) break;
 
     const data = (await res.json()) as {

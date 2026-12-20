@@ -30,7 +30,7 @@ export default function ShowsVideoCard({
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.04, duration: 0.4 }}
+      transition={{ delay: Math.min(index, 8) * 0.03, duration: 0.35 }}
     >
       <div className={`shows-page-thumb${short ? " shows-page-thumb--short" : ""}`}>
         <YoutubeLazyEmbed
